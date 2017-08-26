@@ -5,7 +5,6 @@ git clone <url>
 git add .
 git commit -m "Your message"
 git push origin master
-
 ```
 ### Android studio installation
 ```
