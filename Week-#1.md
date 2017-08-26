@@ -1,5 +1,5 @@
-## การส่งงาน
-
+# Note
+### git basic command
 ```
 
 git clone <url>
