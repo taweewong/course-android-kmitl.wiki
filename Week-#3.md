@@ -19,7 +19,7 @@ Android จะทำงานทีละอย่างตาม queue ใน M
 ถ้ามีงานที่ต้องใช้เวลาในการทำเป็น background (Asynchronous) ได้
 Asynchronous ที่นิยมคือ RxJava
 ```
->ps. "AsyncTask กาก แต่ serach google เจอแต่ไอ่เนี่ย" cr. อ.ปุ๋ย
+>ps. "AsyncTask กาก แต่ serach google เจอแต่ไอ่เนี่ย"
 
 ### Tips about Android MVC
 ```
