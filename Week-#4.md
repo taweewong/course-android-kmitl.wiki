@@ -1,8 +1,10 @@
 # SimpleMyDot
-### Function
+### Old Function
 * เพิ่มจุดแบบสุ่มตำแหน่งและสีเมื่อกดปุ่ม RANDOM DOT
 * ลบจุดทั้งหมดเมื่อกดปุ่ม CLEAR
 * เมื่อกดที่หน้าจอจะสร้างจุดสีน้ำเงินตามตำแหน่งที่กด
+### New Function
+* Updating..
 ***
 
 # Note
@@ -26,6 +28,11 @@ extra จะเก็บข้อมูลแบบ Key, Value ตอนที�
 > ps. โดยปกติแล้ว Extra นั้นสามารถส่งได้แค่ data type ธรรมดา เช่น integer float double string boolean etc.
 ### Pass object through Extra
 ```
-เราสามารถส่งข้อมูลไปกับ intent ได้ โดยใช้ extra
-extra จะเก็บข้อมูลแบบ Key, Value ตอนที่ส่งข้อมูลผ่าน extra จะต้องใส่ทั้ง key และ value
-```
+การส่ง object ผ่าน extra มี 2 วิธี
+1. Serialization
+    วิธีนี้จะ copy object ออกมา แล้วนำ object ที่เป็นก้อนๆ มาหั่นแล้วเรียงข้อมูลเป็นเส้น(serialize) แล้วส่งไปกับ extra
+เมื่อถึงปลายทางจะทำการนำข้อมูลที่มาเป็นเส้นมาเรียงเป็นก้อน(deserialize)
+**วิธีนี้เป็นวิธีของ java จึงค่อนข้างปลอดภัยและเกิดข้อผิดพลาดน้อยกว่าแต่ว่าจะช้าสำหรับ Android
+2. Parcel
+    วิธีนี้จะไม่ copy object แต่จะดึงเอาแค่ data ของแต่ละ property ของ object แล้วส่ง data พวกนั้นไป
+ในขณะเดียวกันฝั่งรับจะสร้าง object ประเภทเดียวกันรอไว้ แล้วจะรับเอา data ที่ส่งมาใส่ตาม property ของ object ที่เอามารับ
