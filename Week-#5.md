@@ -16,8 +16,8 @@
 # Note
 ### Fragment
 ```
-fragment คือ class ที่ใช้สร้าง dyanmic UI โดยที่ fragment จะต้องถูกฝังลงใน activity ในหนึ่ง activity 
-สามารถมี fragment ได้หลายตัว จะสร้างมาใช้เพิ่ม หรือเอาตัวเก่ามา reuse ก็ได้
+fragment คือ class ที่ใช้สร้าง dyanmic UI โดยที่ fragment จะต้องถูกฝังลงใน activity 
+ในหนึ่ง activity สามารถมี fragment ได้หลายตัว จะสร้างมาใช้เพิ่ม หรือเอาตัวเก่ามา reuse ก็ได้
 ```
 ### Create Fragment
 ```
@@ -25,22 +25,24 @@ fragment คือ class ที่ใช้สร้าง dyanmic UI โดย�
 - add
     จะทำการเพิ่ม fragment ใหม่ซ้อนทับกันไปเรื่อย ๆ ทำให้ตอนกด back จะย้อนกลับไป fragment ก่อนหน้า
 - replace
-    จะทำการเอา fragment ใหม่ไปแทนที่ fragment เก่า แล้ว fragment เก่าก็จะหายไป จะย้อนกลับไป fragment ก่อนหน้าไม่ได้
+    จะทำการเอา fragment ใหม่ไปแทนที่ fragment เก่า แล้ว fragment เก่าก็จะหายไป 
+    จะย้อนกลับไป fragment ก่อนหน้าไม่ได้
 ```
 code ตัวอย่าง  
 ใช้ add `fragmentManager.beginTransaction().add(R.id.fragmentContainer,fragment).commit();`  
 ใช้ replace `fragmentManager.beginTransaction().replace(R.id.fragmentContainer,fragment).commit();`
 ### New Instance
 ```
-การส่งข้อมูลจาก activity เข้าไปใน fragment สามารถส่งได้ทาง method ที่ชื่อว่า newInstance โดย fragment 
-จะทำการเก็บข้อมูลที่รับมาไว้ใน argument แล้วเก็บ argument ไว้ใน fragment เมื่อ fragment ถูกสร้างจะสามารถดึง argument 
-เพื่อเอาข้อมูลที่เก็บไว้ใน argument มาใช้ได้
+การส่งข้อมูลจาก activity เข้าไปใน fragment สามารถส่งได้ทาง method ที่ชื่อว่า newInstance 
+โดย fragment จะทำการเก็บข้อมูลที่รับมาไว้ใน argument แล้วเก็บ argument ไว้ใน fragment 
+เมื่อ fragment ถูกสร้างจะสามารถดึง argument เพื่อเอาข้อมูลที่เก็บไว้ใน argument มาใช้ได้
 ```
 ### Save Instance
 ```
-ในตอนที่ fragment กำลังจะเข้าสู่โหมดทำลายตัวเอง (onDestroy) fragment สามารถเก็บข้อมูลไว้ใน Bundle ก่อนที่จะถูกทำลายได้ 
-ซึ่งสามารถทำได้ด้วยการ override method ที่ชื่อว่า onSaveInstanceState และเมื่อ fragment ถูกสร้างใหม่อีกครั้งก็สามารถ 
-restore ค่าจาก bundle ที่ถูกเก็บไว้ได้
+ในตอนที่ fragment กำลังจะเข้าสู่โหมดทำลายตัวเอง (onDestroy) 
+fragment สามารถเก็บข้อมูลไว้ใน Bundle ก่อนที่จะถูกทำลายได้ 
+ซึ่งสามารถทำได้ด้วยการ override method ที่ชื่อว่า onSaveInstanceState 
+และเมื่อ fragment ถูกสร้างใหม่อีกครั้งก็สามารถ restore ค่าจาก bundle ที่ถูกเก็บไว้ได้
 ```
 ### BackStack
 ```
