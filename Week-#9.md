@@ -62,7 +62,7 @@ public abstract class ModelDatabase  extends RoomDatabase{
 ถ้าให้พูดง่ายๆ มันคือ POJO class ที่เอาไว้เก็บข้อมูล แต่สำหรับ Room แล้ว
 มันเหมือนเป็น หัวข้อของ column ในตาราง
 
-@Entity public class UserInfo {
+@Entity public class User {
     @PrimaryKey(autoGenerate = true)
     private int id;
 
@@ -72,4 +72,25 @@ public abstract class ModelDatabase  extends RoomDatabase{
     @ColumnInfo(name = "age")
     private String age; 
 }
+```
+*Using Room
+```
+เริ่มจากติดต่อ database ก่อน
+
+UserDatabase userDB = Room.databaseBuilder(getApplicationContext(),
+    UserDatabase.class, MODELDB")
+    .fallbackToDestructiveMigration()
+    .build()
+
+เตรียม Entity
+User user = new User();
+user.setName("name");
+user.setAge(20);
+
+เมื่อเรียกใช้คำสั่งจาก DAO จะต้องให้ modelDB ไป get DAO ออกมาก่อน
+แล้วจึงเรียกใช้ method ใน DAO
+
+userDB.getUserDAO.insert(user); *
+
+*สำคัญมาก เวลากระทำการสักอย่างใน database ไม่สามารถทำใน UI Thread ได้
 ```
